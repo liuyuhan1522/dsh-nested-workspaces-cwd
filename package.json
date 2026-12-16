@@ -1,0 +1,62 @@
+{
+  "name": "dsh-nested-workspaces-cwd",
+  "version": "2.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Nested child workspaces in the DeepSeek Harness sidebar, with an optional working directory for virtual child groups so new sessions start in that directory.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "workspace",
+    "session",
+    "cwd"
+  ],
+  "license": "MIT",
+  "author": "liuyuhan1522",
+  "contributors": [
+    "poker"
+  ],
+  "homepage": "https://github.com/liuyuhan1522/dsh-nested-workspaces-cwd#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuyuhan1522/dsh-nested-workspaces-cwd.git"
+  },
+  "bugs": {
+    "url": "https://github.com/liuyuhan1522/dsh-nested-workspaces-cwd/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check client.js && node --check index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

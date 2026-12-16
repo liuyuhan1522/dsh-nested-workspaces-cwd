@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-nested-workspaces-cwd
+      name: 'dsh-nested-workspaces-cwd'
